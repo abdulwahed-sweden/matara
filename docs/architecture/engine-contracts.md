@@ -190,6 +190,20 @@ An engine that declares these capabilities can run student sessions (`session::p
 
 All results are `Data(Value)`. When an activity carries `"complete": true`, the coordinator fetches and stores the report. The protocol fixes only how sessions are driven. The content and the order of activities are entirely engine-defined.
 
+The web app uses an additive presentation payload. Activities can supply
+localized progress text and assessment metrics with their own labels. Question
+items declare a response control (single selection, multiple selection, or
+named input fields) and the separator used to encode multiple values into the
+existing string response. Fraction layout is an optional presentation widget.
+Reports can supply the same labeled metrics. The coordinator passes these
+values through and the browser presents them without selecting a subject
+workflow or interpreting a mastery result.
+
+The current detailed report, lesson blocks, and feedback still reflect the
+Mathematics prototype. A second subject should validate which of these shapes
+can be shared and whether richer submissions or report sections need a
+versioned contract.
+
 ## 8. Shared Workflow Integration
 
 `WorkflowStage` names the ten stages of the shared general workflow:

@@ -169,6 +169,10 @@ impl App {
                         "scores",
                         current.get("scores").cloned().unwrap_or(Value::Null),
                     ),
+                    (
+                        "metrics",
+                        current.get("metrics").cloned().unwrap_or(Value::Null),
+                    ),
                     ("report", session.report().cloned().into()),
                 ]))
             })

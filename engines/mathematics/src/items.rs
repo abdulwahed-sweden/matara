@@ -269,11 +269,37 @@ impl Item {
                 .collect(),
             _ => Vec::new(),
         };
+        let response = match &self.format {
+            Format::Choice(_) => Value::object([("control", "single".into())]),
+            Format::Multi(_) => {
+                Value::object([("control", "multiple".into()), ("separator", ",".into())])
+            }
+            Format::Fraction(_) => Value::object([
+                ("control", "fields".into()),
+                ("layout", "fraction".into()),
+                ("separator", "/".into()),
+                (
+                    "fields",
+                    Value::List(vec![
+                        numeric_field(t("Täljare", "البسط")),
+                        numeric_field(t("Nämnare", "المقام")),
+                    ]),
+                ),
+            ]),
+            Format::Number { .. } => Value::object([
+                ("control", "fields".into()),
+                (
+                    "fields",
+                    Value::List(vec![numeric_field(t("Ditt svar", "إجابتك"))]),
+                ),
+            ]),
+        };
         Value::object([
             ("id", Value::from(self.id.as_str())),
             ("objective", self.objective.value()),
             ("level", Value::from(self.level)),
             ("format", Value::from(format)),
+            ("response", response),
             ("prompt", self.prompt.value()),
             ("math", self.math.clone().into()),
             (
@@ -285,6 +311,10 @@ impl Item {
             ("max_attempts", Value::from(max_attempts)),
         ])
     }
+}
+
+fn numeric_field(label: Text) -> Value {
+    Value::object([("label", label.value()), ("input_mode", "numeric".into())])
 }
 
 fn option_index(options: &[Opt], id: &str) -> Option<usize> {

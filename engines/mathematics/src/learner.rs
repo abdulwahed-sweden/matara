@@ -192,6 +192,7 @@ impl Learner {
             ("phase_label", self.phase().label().value()),
             ("journey", self.journey()),
             ("progress", self.progress()),
+            ("metrics", self.assessment_metrics()),
             (
                 "scores",
                 Value::object([
@@ -588,11 +589,48 @@ impl Learner {
             Phase::Final => (self.count(Phase::Final), self.final_items.len()),
             Phase::Complete => (1, 1),
         };
+        let label = match self.phase() {
+            Phase::Initial | Phase::Final if matches!(self.screen, Screen::Question(_)) => t(
+                format!("Fråga {} av {total}", done + 1),
+                format!("السؤال {} من {total}", done + 1),
+            ),
+            Phase::Initial | Phase::Final => t(
+                format!("{done} av {total} besvarade"),
+                format!("أُجيب عن {done} من {total}"),
+            ),
+            Phase::Practice => t(
+                format!(
+                    "{done} av {total} mål klara · {} uppgifter",
+                    self.practice_count
+                ),
+                format!(
+                    "{done} من {total} أهداف مكتملة · {} تمرينًا",
+                    self.practice_count
+                ),
+            ),
+            _ => self.phase().label(),
+        };
         Value::object([
             ("done", Value::from(done)),
             ("total", Value::from(total)),
+            ("label", label.value()),
+            ("show_bar", Value::from(self.phase() != Phase::Lesson)),
             ("practice_items", Value::from(self.practice_count)),
         ])
+    }
+
+    fn assessment_metrics(&self) -> Value {
+        Value::List(
+            [Phase::Initial, Phase::Final]
+                .into_iter()
+                .map(|phase| {
+                    Value::object([
+                        ("label", phase.label().value()),
+                        ("score", self.assessment_score(phase)),
+                    ])
+                })
+                .collect(),
+        )
     }
 
     fn screen_fields(&self) -> Vec<(&'static str, Value)> {
@@ -921,6 +959,7 @@ impl Learner {
             ("topic", topic::title().value()),
             ("curriculum", topic::curriculum()),
             ("overall", status_value(overall)),
+            ("metrics", self.assessment_metrics()),
             ("initial", self.assessment_score(Phase::Initial)),
             ("final", self.assessment_score(Phase::Final)),
             (

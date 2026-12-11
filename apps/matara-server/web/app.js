@@ -6,9 +6,9 @@
 
 const UI = {
   sv: {
-    tagline: 'Lärande och mätning av behärskning',
+    activity: 'Ditt lärpass', skip: 'Till innehållet', scores: 'Resultat', unsupported: 'Den här aktiviteten kan inte visas.',
     entryTitle: 'Börja lära dig',
-    entryLead: 'Fyll i dina uppgifter. En exempelprofil är redan ifylld så att du kan testa direkt.',
+    entryLead: 'Välj vad du vill arbeta med i det här passet.',
     name: 'Namn eller smeknamn', grade: 'Årskurs', subject: 'Ämne', topic: 'Område',
     start: 'Börja lära dig', gradeN: 'Årskurs {n}', resume: 'Fortsätt där du var',
     curriculum: 'Koppling till kursplanen', objectives: 'Lärandemål (MÄTARA:s tolkning)',
@@ -16,16 +16,15 @@ const UI = {
     framework: 'Läroplan', cSubject: 'Ämne', stage: 'Stadium', area: 'Område',
     viewDashboard: 'Visa min översikt',
     submit: 'Svara', next: 'Nästa', attempt: 'Försök {a} av {m}',
-    questionN: 'Fråga {n} av {total}', goalsDone: 'Mål klara i övningen: {done} av {total} · {items} uppgifter',
     hint: 'Ledtråd', why: 'Varför blev det fel?', misconception: 'Trolig missuppfattning',
     solution: 'Förklaring', answer: 'Rätt svar', tryAgain: 'Försök igen. Du har {n} försök kvar.',
-    numerator: 'Täljare', denominator: 'Nämnare', yourAnswer: 'Ditt svar', recorded: 'Svaret är sparat',
+    yourAnswer: 'Ditt svar', recorded: 'Svaret är sparat',
     chooseOne: 'Välj ett alternativ.', selectAll: 'Markera minst ett alternativ.', fillIn: 'Fyll i svaret.',
     multiHelp: 'Markera alla som stämmer.',
     focus: 'Fokus för dig', review: 'Repetition', commonMistakes: 'Missuppfattningar från din kartläggning',
     factor: 'Dela varje del i {k}',
     reportTitle: 'Din behärskningsrapport', overall: 'Samlad bedömning',
-    initialA: 'Kartläggning', finalA: 'Slutprov', practiceT: 'Övning',
+    practiceT: 'Övning',
     practiceLine: '{items} övningsuppgifter, {first} rätt på första försöket',
     before: 'Före', after: 'Efter', evidence: 'Visa underlag', correctMark: 'rätt', wrongMark: 'fel',
     expected: 'Förväntat svar', misconceptionsT: 'Missuppfattningar', noneMis: 'Inga missuppfattningar identifierades.',
@@ -42,18 +41,16 @@ const UI = {
     subject_mathematics: 'Matematik',
     answeredOf: 'besvarade {a} av {t}', correctOf: 'rätt {c} av {t}',
     correctPending: 'antal rätt visas när delen är klar', notStarted: 'inte påbörjad',
-    initialCorrect: 'Kartläggning, rätt svar', finalCorrect: 'Slutprov, rätt svar',
     masteryStatus: 'Behärskning', startedAt: 'startat {time}',
     resultsFrom: 'Resultat från pass {n}', resultsNote: 'Det här är det senaste avslutade passet. Pass {m} pågår fortfarande.',
     inProgressPhase: 'Pågår: {phase}', startAnother: 'Starta ett nytt pass',
-    newSessionNote: 'Ett nytt pass börjar om från början. Det pågående passet finns kvar och kan fortsättas senare.',
     entryActive: 'Du har ett pågående pass. Fortsätt där du var, eller starta ett nytt pass.',
     repeatNew: 'Gör om (nytt pass)', initialCol: 'Kartläggning, rätt', finalCol: 'Slutprov, rätt', sessionCol: 'Pass',
   },
   ar: {
-    tagline: 'التعلّم وقياس الإتقان',
+    activity: 'جلسة التعلّم', skip: 'انتقل إلى المحتوى', scores: 'النتائج', unsupported: 'يتعذّر عرض هذا النشاط.',
     entryTitle: 'ابدأ التعلّم',
-    entryLead: 'أدخل بياناتك. الملف التجريبي معبّأ مسبقًا لتجربة النظام مباشرة.',
+    entryLead: 'اختر ما تريد العمل عليه في هذه الجلسة.',
     name: 'الاسم أو اللقب', grade: 'الصف', subject: 'المادة', topic: 'الموضوع',
     start: 'ابدأ التعلّم', gradeN: 'الصف {n}', resume: 'تابع من حيث توقفت',
     curriculum: 'الصلة بالمنهج', objectives: 'أهداف التعلّم (تفسير MÄTARA)',
@@ -61,16 +58,15 @@ const UI = {
     framework: 'المنهج', cSubject: 'المادة', stage: 'المرحلة', area: 'المجال',
     viewDashboard: 'عرض لوحتي',
     submit: 'أجب', next: 'التالي', attempt: 'المحاولة {a} من {m}',
-    questionN: 'السؤال {n} من {total}', goalsDone: 'الأهداف المكتملة في التدريب: {done} من {total} · {items} تمرينًا',
     hint: 'تلميح', why: 'لماذا الإجابة خاطئة؟', misconception: 'فهم خاطئ محتمل',
     solution: 'الشرح', answer: 'الإجابة الصحيحة', tryAgain: 'حاول مرة أخرى. بقيت لك {n} محاولات.',
-    numerator: 'البسط', denominator: 'المقام', yourAnswer: 'إجابتك', recorded: 'تم حفظ الإجابة',
+    yourAnswer: 'إجابتك', recorded: 'تم حفظ الإجابة',
     chooseOne: 'اختر إجابة.', selectAll: 'اختر خيارًا واحدًا على الأقل.', fillIn: 'اكتب الإجابة.',
     multiHelp: 'اختر كل ما ينطبق.',
     focus: 'تركيز لك', review: 'مراجعة', commonMistakes: 'أنماط الفهم الخاطئ من تقييمك الأولي',
     factor: 'قسّم كل جزء إلى {k}',
     reportTitle: 'تقرير إتقانك', overall: 'التقييم العام',
-    initialA: 'التقييم الأولي', finalA: 'التقييم النهائي', practiceT: 'التدريب',
+    practiceT: 'التدريب',
     practiceLine: '{items} تمرينًا، {first} منها صحيحة من المحاولة الأولى',
     before: 'قبل', after: 'بعد', evidence: 'عرض الأدلة', correctMark: 'صحيحة', wrongMark: 'خاطئة',
     expected: 'الإجابة المتوقعة', misconceptionsT: 'أنماط الفهم الخاطئ', noneMis: 'لم يُرصد أي فهم خاطئ.',
@@ -87,11 +83,9 @@ const UI = {
     subject_mathematics: 'الرياضيات',
     answeredOf: 'أُجيب عن {a} من {t}', correctOf: 'صحيحة {c} من {t}',
     correctPending: 'يظهر عدد الإجابات الصحيحة عند انتهاء هذا الجزء', notStarted: 'لم يبدأ بعد',
-    initialCorrect: 'التقييم الأولي، الإجابات الصحيحة', finalCorrect: 'التقييم النهائي، الإجابات الصحيحة',
     masteryStatus: 'الإتقان', startedAt: 'بدأت {time}',
     resultsFrom: 'نتائج الجلسة {n}', resultsNote: 'هذه آخر جلسة مكتملة. الجلسة {m} ما زالت قيد التقدّم.',
     inProgressPhase: 'قيد التقدّم: {phase}', startAnother: 'ابدأ جلسة جديدة',
-    newSessionNote: 'تبدأ الجلسة الجديدة من البداية. تبقى الجلسة الحالية محفوظة ويمكن متابعتها لاحقًا.',
     entryActive: 'لديك جلسة قيد التقدّم. تابع من حيث توقفت، أو ابدأ جلسة جديدة.',
     repeatNew: 'أعد التجربة (جلسة جديدة)', initialCol: 'التقييم الأولي، صحيحة', finalCol: 'التقييم النهائي، صحيحة', sessionCol: 'الجلسة',
   },
@@ -137,7 +131,7 @@ function esc(value) {
 
 // Escapes text and typesets fractions such as 3/4 or ?/12.
 function rich(value) {
-  return esc(value).replace(/(\d+|\?)\/(\d+|\?)/g, '<span class="frac"><span>$1</span><span>$2</span></span>');
+  return esc(value).replace(/(\d+|\?)\/(\d+|\?)/g, '<span class="frac" role="math" aria-label="$1/$2"><span aria-hidden="true">$1</span><span aria-hidden="true">$2</span></span>');
 }
 
 async function api(method, path, data) {
@@ -184,6 +178,12 @@ function setView(view, keepScroll) {
   state.view = view;
   render();
   if (!keepScroll) window.scrollTo({ top: 0 });
+  const target = view.type === 'answered' ? $('#next')
+    : keepScroll && view.feedback ? $('.feedback') : $('#app h1');
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: !keepScroll });
+  }
 }
 
 function setSession(id) {
@@ -204,7 +204,7 @@ async function goEntry() {
 async function resume() {
   if (!state.session) return goEntry();
   try {
-    showPayload(await api('GET', `/api/sessions/${enc(state.session)}`));
+    return await showPayload(await api('GET', `/api/sessions/${enc(state.session)}`));
   } catch (error) {
     if (error.status === 404) {
       setSession(null);
@@ -221,7 +221,7 @@ async function showPayload(payload, keepScroll) {
     rememberStudent(payload.session.student);
     state.meta = payload.session;
   }
-  if (payload.screen.kind === 'complete') return showReport(payload.session.id);
+  if (payload.screen.complete) return showReport(payload.session.id);
   setView({ type: 'screen', screen: payload.screen, feedback: payload.screen.feedback || null }, keepScroll);
 }
 
@@ -236,7 +236,7 @@ async function showDashboard(name) {
 }
 
 async function startSession(form) {
-  showPayload(await api('POST', '/api/sessions', form));
+  return showPayload(await api('POST', '/api/sessions', form));
 }
 
 function repeatSession(meta) {
@@ -244,20 +244,23 @@ function repeatSession(meta) {
 }
 
 async function advance() {
-  showPayload(await api('POST', `/api/sessions/${enc(state.session)}/advance`));
+  return showPayload(await api('POST', `/api/sessions/${enc(state.session)}/advance`));
 }
 
 async function submitAnswer(item, answer) {
   const previous = state.view.screen;
+  $('#toast').hidden = true;
   const payload = await api('POST', `/api/sessions/${enc(state.session)}/respond`, { item: item.id, answer });
   const feedback = payload.screen.feedback || {};
   if (feedback.invalid) {
     $('.fb-inline').textContent = tr(feedback.message);
   } else if (feedback.recorded) {
     toast(ui('recorded'), 'ok');
-    showPayload(payload);
+    return showPayload(payload);
+  } else if (!payload.screen.feedback) {
+    return showPayload(payload);
   } else if (feedback.retry) {
-    showPayload(payload, true);
+    return showPayload(payload, true);
   } else {
     setView({ type: 'answered', screen: previous, feedback, next: payload }, true);
   }
@@ -289,7 +292,7 @@ function render() {
   root.lang = state.lang;
   root.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
   $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang)));
-  $('.tagline').textContent = ui('tagline');
+  $('.skip-link').textContent = ui('skip');
   $('#foot').textContent = ui('footer');
   const dash = $('#nav-dashboard');
   dash.hidden = !state.student || state.view.type === 'dashboard';
@@ -361,22 +364,26 @@ function wireScalers(root) {
 }
 
 function journeyHtml(screen) {
-  const steps = (screen.journey || []).map((j) => `<li class="step ${esc(j.state)}"><span class="dot"></span><span>${esc(tr(j.label))}</span></li>`).join('');
-  const p = screen.progress || { done: 0, total: 1 };
-  let label = '';
-  let pct = p.total ? (100 * p.done) / p.total : 0;
-  if (screen.phase === 'initial' || screen.phase === 'final') {
-    if (screen.kind === 'question') label = ui('questionN', { n: p.done + 1, total: p.total });
-    else label = `${tr(screen.phase_label)}: ${ui('answeredOf', { a: p.done, t: p.total })}`;
-  } else if (screen.phase === 'practice') {
-    label = ui('goalsDone', { done: p.done, total: p.total, items: p.practice_items });
-  } else {
-    label = tr(screen.phase_label);
-    pct = screen.phase === 'lesson' ? 0 : pct;
-  }
-  return `<div class="card"><nav class="journey" aria-label="${esc(tr(screen.phase_label))}"><ol>${steps}</ol></nav>
-    <div class="progress" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${pct}%"></div></div>
-    <p class="progress-label">${esc(label)}</p></div>`;
+  const steps = (screen.journey || []).map((step) => `<li class="step ${esc(step.state)}"
+    ${step.state === 'current' ? 'aria-current="step"' : ''}>
+    <span class="dot" aria-hidden="true"></span><span>${esc(tr(step.label))}</span></li>`).join('');
+  return `<aside class="card journey">
+    <p class="label">${esc(ui('activity'))}</p>
+    <p class="journey-title">${esc(tr(screen.topic))}</p>
+    ${steps ? `<ol aria-label="${esc(ui('activity'))}">${steps}</ol>` : ''}
+  </aside>`;
+}
+
+function activityProgress(screen) {
+  const progress = screen.progress;
+  const label = tr(progress?.label);
+  const phase = tr(screen.phase_label);
+  return `<header class="activity-progress">
+    ${phase ? `<span class="label">${esc(phase)}</span>` : ''}
+    ${label && label !== phase ? `<span class="small">${esc(label)}</span>` : ''}
+    ${progress?.show_bar && progress.total > 0
+      ? `<progress max="${Number(progress.total)}" value="${Number(progress.done)}" aria-label="${esc(label || phase)}"></progress>` : ''}
+  </header>`;
 }
 
 function actionButton(screen) {
@@ -442,7 +449,7 @@ function renderEntry(app) {
         </div>
       </form>
     </section>
-    <aside class="card" id="topic-info"></aside>
+    <aside class="card topic-card" id="topic-info"></aside>
   </div>`;
 
   const form = $('#entry-form');
@@ -468,24 +475,28 @@ function renderEntry(app) {
   });
 }
 
+function activityHtml(screen, body) {
+  return `<div class="activity-layout">${journeyHtml(screen)}
+    <section class="card activity-card">${activityProgress(screen)}${body}</section></div>`;
+}
+
 function renderScreen(app, view) {
   const screen = view.screen;
-  let body = '';
+  let body;
   if (screen.kind === 'question') body = questionHtml(screen.item, view.feedback, false);
   else if (screen.kind === 'info') body = infoHtml(screen);
   else if (screen.kind === 'summary') body = summaryHtml(screen);
   else if (screen.kind === 'lesson') body = lessonHtml(screen);
   else if (screen.kind === 'explanation') body = explanationHtml(screen);
-  app.innerHTML = journeyHtml(screen) + `<section class="card">${body}</section>`;
-  if (screen.kind === 'question') wireQuestion(screen.item);
+  else body = `<h1>${esc(tr(screen.title) || ui('unsupported'))}</h1>${actionButton(screen)}`;
+  app.innerHTML = activityHtml(screen, body);
+  if ($('#response-form')) wireQuestion(screen.item, view);
 }
 
 function renderAnswered(app, view) {
-  app.innerHTML = journeyHtml(view.screen) + `<section class="card">${questionHtml(view.screen.item, null, true)}
+  app.innerHTML = activityHtml(view.screen, `${questionHtml(view.screen.item, null, true)}
     ${feedbackHtml(view.feedback)}
-    <div class="actions"><button class="primary" type="button" data-action="next" id="next">${esc(ui('next'))}</button></div></section>`;
-  const next = $('#next');
-  if (next) next.focus();
+    <div class="actions"><button class="primary" type="button" data-action="next" id="next">${esc(ui('next'))}</button></div>`);
 }
 
 function infoHtml(screen) {
@@ -520,34 +531,41 @@ function explanationHtml(screen) {
 }
 
 function questionHtml(item, feedback, disabled) {
-  const practice = item.max_attempts > 1;
+  const response = item.response;
+  const control = response?.control;
+  const supported = ['single', 'multiple', 'fields'].includes(control);
   const dis = disabled ? 'disabled' : '';
   let input = '';
-  if (item.format === 'choice' || item.format === 'multi') {
-    const withBars = item.options.some((o) => o.bar);
-    const kind = item.format === 'choice' ? 'radio' : 'check';
-    input = `${item.format === 'multi' ? `<p class="muted">${esc(ui('multiHelp'))}</p>` : ''}
-      <div class="options ${withBars ? 'grid' : ''}" role="group">${item.options.map((o) => `
-        <button type="button" class="option ${kind} ${o.bar ? 'with-bar' : ''}" data-id="${esc(o.id)}" aria-pressed="false" ${dis}>
-          ${o.bar ? barHtml(o.bar, 'small') : ''}<span class="opt-row"><span class="box" aria-hidden="true"></span> <span>${rich(tr(o.label))}</span></span>
-        </button>`).join('')}</div>`;
-  } else if (item.format === 'fraction') {
-    input = `<div class="answer-row"><div class="frac-input">
-      <input id="ans-num" inputmode="numeric" autocomplete="off" aria-label="${esc(ui('numerator'))}" ${dis}>
-      <span class="frac-line" aria-hidden="true"></span>
-      <input id="ans-den" inputmode="numeric" autocomplete="off" aria-label="${esc(ui('denominator'))}" ${dis}>
-      </div></div>`;
-  } else {
-    input = `<div class="answer-row"><div class="num-input"><input id="ans-num" inputmode="numeric" autocomplete="off" aria-label="${esc(ui('yourAnswer'))}" ${dis}></div></div>`;
+  if (control === 'single' || control === 'multiple') {
+    const options = item.options || [];
+    const multiple = control === 'multiple';
+    input = `<fieldset class="options ${options.some((o) => o.bar) ? 'grid' : ''}">
+      <legend class="${multiple ? 'muted' : 'sr-only'}">${esc(ui(multiple ? 'multiHelp' : 'yourAnswer'))}</legend>
+      ${options.map((o) => `<label class="option ${o.bar ? 'with-bar' : ''}">
+        <span class="opt-row"><input type="${multiple ? 'checkbox' : 'radio'}" name="choice" value="${esc(o.id)}" ${dis}>
+          <span>${rich(tr(o.label))}</span></span>${o.bar ? barHtml(o.bar, 'small') : ''}
+      </label>`).join('')}</fieldset>`;
+  } else if (control === 'fields') {
+    input = `<div class="answer-fields ${response.layout === 'fraction' ? 'fraction-fields' : ''}">
+      ${response.fields.map((field, index) => {
+        const numeric = field.input_mode === 'numeric';
+        const attributes = `name="field-${index}" dir="${numeric ? 'ltr' : 'auto'}" ${dis}`;
+        return `<label><span>${esc(tr(field.label))}</span>
+          ${field.multiline ? `<textarea rows="4" ${attributes}></textarea>`
+            : `<input inputmode="${numeric ? 'numeric' : 'text'}" autocomplete="off" ${attributes}>`}</label>`;
+      }).join('')}</div>`;
   }
-  return `<div class="q-head"><span class="chip">${esc(tr(item.objective.title))}</span>
-      ${practice ? `<span class="muted">${esc(ui('attempt', { a: item.attempt, m: item.max_attempts }))}</span>` : ''}</div>
-    <h2 class="prompt">${rich(tr(item.prompt))}</h2>
-    ${item.math ? `<div class="math">${rich(item.math)}</div>` : ''}
-    ${item.bars.length ? `<div class="bars">${item.bars.map((b) => barHtml(b)).join('')}</div>` : ''}
+
+  return `<div class="q-head">
+    ${item.objective ? `<span class="chip">${esc(tr(item.objective.title))}</span>` : ''}
+    ${item.max_attempts > 1 ? `<span class="small">${esc(ui('attempt', { a: item.attempt, m: item.max_attempts }))}</span>` : ''}</div>
+    <h1 class="prompt">${rich(tr(item.prompt))}</h1>
+    ${item.math ? `<div class="math" dir="ltr">${rich(item.math)}</div>` : ''}
+    ${item.bars?.length ? `<div class="bars">${item.bars.map((bar) => barHtml(bar)).join('')}</div>` : ''}
     ${feedbackHtml(feedback)}
-    <div class="answer">${input}</div>
-    ${disabled ? '' : `<p class="fb-inline" role="alert"></p><div class="actions"><button class="primary" type="button" id="submit">${esc(ui('submit'))}</button></div>`}`;
+    ${!supported ? `<p>${esc(ui('unsupported'))}</p>` : disabled ? input
+      : `<form id="response-form">${input}<p class="fb-inline" role="alert"></p>
+        <div class="actions"><button class="primary" type="submit" id="submit">${esc(ui('submit'))}</button></div></form>`}`;
 }
 
 function feedbackHtml(fb) {
@@ -565,41 +583,38 @@ function feedbackHtml(fb) {
   return html + '</div>';
 }
 
-function wireQuestion(item) {
-  const selected = new Set();
-  $$('.option').forEach((button) => button.addEventListener('click', () => {
-    const id = button.dataset.id;
-    if (item.format === 'choice') {
-      selected.clear();
-      $$('.option').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+function normalizeDigits(value) {
+  return value.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) & 15));
+}
+
+function wireQuestion(item, view) {
+  const form = $('#response-form');
+  const controls = $$('input, textarea', form);
+  controls.forEach((control, index) => {
+    const draft = view.draft?.[index];
+    if (draft != null) {
+      if (control.name === 'choice') control.checked = draft;
+      else control.value = draft;
     }
-    if (selected.has(id)) selected.delete(id); else selected.add(id);
-    button.setAttribute('aria-pressed', String(selected.has(id)));
-    $('.fb-inline').textContent = '';
-  }));
-  const inline = (message) => { $('.fb-inline').textContent = message; };
-  const submit = () => {
-    let answer;
-    if (item.format === 'choice' || item.format === 'multi') {
-      if (!selected.size) return inline(ui(item.format === 'multi' ? 'selectAll' : 'chooseOne'));
-      answer = Array.from(selected).join(',');
-    } else if (item.format === 'fraction') {
-      const n = $('#ans-num').value.trim();
-      const d = $('#ans-den').value.trim();
-      if (!n || !d) return inline(ui('fillIn'));
-      answer = `${n}/${d}`;
-    } else {
-      answer = $('#ans-num').value.trim();
-      if (!answer) return inline(ui('fillIn'));
+  });
+  form.addEventListener('input', () => {
+    view.draft = controls.map((control) => control.name === 'choice' ? control.checked : control.value);
+    $('.fb-inline', form).textContent = '';
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const response = item.response;
+    const choices = response.control !== 'fields';
+    const values = choices ? new FormData(form).getAll('choice') : controls.map((control) => {
+      const field = control.value.trim();
+      return control.inputMode === 'numeric' ? normalizeDigits(field) : field;
+    });
+    if (!values.length || values.some((value) => !value)) {
+      $('.fb-inline', form).textContent = ui(choices ? (response.control === 'multiple' ? 'selectAll' : 'chooseOne') : 'fillIn');
+      return;
     }
-    busy(() => submitAnswer(item, answer));
-  };
-  $('#submit').addEventListener('click', submit);
-  $$('.answer input').forEach((input) => input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') submit();
-  }));
-  const first = $('.answer input');
-  if (first) first.focus({ preventScroll: true });
+    busy(() => submitAnswer(item, values.join(response.separator ?? '')));
+  });
 }
 
 function meter(label, score, cls = '') {
@@ -630,7 +645,7 @@ function objectiveRows(report, withEvidence) {
 }
 
 function renderReport(app, r) {
-  const mis = r.misconceptions.length
+  const mis = r.misconceptions?.length
     ? r.misconceptions.map((m) => `<div class="mis-card"><strong>${esc(tr(m.misconception.name))}</strong>
         <span class="chip ${esc(m.status)}">${esc(tr(m.label))}</span>
         <p class="small">${esc(ui('seenIn', { a: m.initial, b: m.practice, c: m.final }))}</p>
@@ -639,26 +654,26 @@ function renderReport(app, r) {
   app.innerHTML = `<section class="card">
       <div class="report-hero"><div>
         <h1>${esc(ui('reportTitle'))}</h1>
-        <p class="muted">${esc(r.student)} · ${esc(tr(r.topic))} · ${esc(ui('gradeN', { n: r.grade }))}</p>
+        <p class="muted"><bdi>${esc(state.view.meta?.student ?? '')}</bdi> · ${esc(tr(r.topic || state.view.meta?.topic))}</p>
         <p><span class="label">${esc(ui('overall'))}</span>${chip(r.overall, 'overall')}</p>
       </div><div>
-        ${meter(ui('initialCorrect'), r.initial)}
-        ${meter(ui('finalCorrect'), r.final, 'final')}
-        <p class="small">${esc(ui('practiceT'))}: ${esc(ui('practiceLine', { items: r.practice.items, first: r.practice.first_try_correct }))}</p>
+        ${reportMetrics(r.metrics)}
+        ${r.practice ? `<p class="small">${esc(ui('practiceT'))}: ${esc(ui('practiceLine', { items: r.practice.items, first: r.practice.first_try_correct }))}</p>` : ''}
       </div></div>
+      <div class="actions"><button class="primary" type="button" data-action="dashboard">${esc(ui('dashboard'))}</button></div>
     </section>
-    <section class="card"><h2>${esc(ui('beforeAfter'))}</h2>${objectiveRows(r, true)}</section>
-    <section class="card cols">
+    ${r.objectives?.length ? `<section class="card"><h2>${esc(ui('objectives'))}</h2>${objectiveRows(r, true)}</section>` : ''}
+    ${r.strengths && r.weaknesses ? `<section class="card cols">
       <div><h2>${esc(ui('strengths'))}</h2>${listHtml(r.strengths)}</div>
       <div><h2>${esc(ui('weaknesses'))}</h2>${listHtml(r.weaknesses)}</div>
-    </section>
-    <section class="card"><h2>${esc(ui('misconceptionsT'))}</h2>${mis}</section>
-    <section class="card"><div class="callout"><h2>${esc(ui('nextStep'))}</h2><p>${rich(tr(r.next_step))}</p></div>
-      <h3 style="margin-top:1.25rem">${esc(ui('rule'))}</h3><p class="small">${esc(tr(r.rule))}</p>
+    </section>` : ''}
+    ${r.misconceptions ? `<section class="card"><h2>${esc(ui('misconceptionsT'))}</h2>${mis}</section>` : ''}
+    <section class="card">
+      ${r.next_step ? `<div class="callout"><h2>${esc(ui('nextStep'))}</h2><p>${rich(tr(r.next_step))}</p></div>` : ''}
+      ${r.rule ? `<h3 class="report-rule">${esc(ui('rule'))}</h3><p class="small">${esc(tr(r.rule))}</p>` : ''}
       ${curriculumHtml(r.curriculum)}
       <p class="small">${esc(tr(r.generated_by))}</p>
       <div class="actions">
-        <button class="primary" type="button" data-action="dashboard">${esc(ui('dashboard'))}</button>
         <button class="secondary" type="button" data-action="repeat">${esc(ui('repeatNew'))}</button>
       </div></section>`;
 }
@@ -681,74 +696,54 @@ function scoreText(label, score) {
   return `${label}: ${ui('answeredOf', { a: score.answered, t: score.total })} · ${correct}`;
 }
 
-function correctCell(score) {
-  if (!score || score.answered === 0) return '–';
-  return score.correct == null ? `<span class="small">${esc(ui('answeredOf', { a: score.answered, t: score.total }))}</span>` : `<span class="score">${score.correct}/${score.total}</span>`;
+function reportMetrics(metrics = []) {
+  return (metrics || []).map(({ label, score }, index) =>
+    meter(tr(label), score, index ? 'final' : '')).join('');
 }
 
 function sessionTitle(index, session) {
   return `${ui('attemptN', { n: index + 1 })} · ${ui('startedAt', { time: formatTime(session.started_at) })}`;
 }
 
-function renderDashboard(app, d) {
-  const sessions = d.sessions;
-  if (!sessions.length) {
-    app.innerHTML = `<section class="card"><h1>${esc(ui('dashTitle', { name: d.student }))}</h1>
-      <p>${esc(ui('noSessions'))}</p><div class="actions"><button class="primary" type="button" data-action="entry">${esc(ui('newSession'))}</button></div></section>`;
+function renderDashboard(app, { student, sessions }) {
+  const latest = sessions.at(-1);
+  const completed = sessions.findLast((entry) => entry.report);
+  const heading = `<h1>${esc(ui('dashTitle', { name: student }))}</h1>`;
+  if (!latest) {
+    app.innerHTML = `<section class="card">${heading}<p>${esc(ui('noSessions'))}</p>
+      <button class="primary" type="button" data-action="entry">${esc(ui('newSession'))}</button></section>`;
     return;
   }
-  const latestIndex = sessions.length - 1;
-  const latest = sessions[latestIndex];
-  let doneIndex = -1;
-  sessions.forEach((s, i) => { if (s.report) doneIndex = i; });
-  const done = doneIndex >= 0 ? sessions[doneIndex] : null;
 
-  // Every figure below is taken from the session it is shown with.
-  const scores = latest.scores || {};
-  const statusCard = latest.session.complete
-    ? `<h3>${esc(sessionTitle(latestIndex, latest.session))}</h3>
-       <p><span class="small">${esc(ui('overall'))}:</span> ${chip(latest.report.overall, 'overall')}</p>
-       <p>${esc(scoreText(ui('initialA'), latest.report.initial))}<br>${esc(scoreText(ui('finalA'), latest.report.final))}</p>
-       <div class="actions">
-         <button class="primary" type="button" data-action="report" data-index="${latestIndex}" data-session="${esc(latest.session.id)}">${esc(ui('viewReport'))}</button>
-         <button class="secondary" type="button" data-action="repeat" data-index="${latestIndex}">${esc(ui('repeatNew'))}</button></div>`
-    : `<h3>${esc(sessionTitle(latestIndex, latest.session))}</h3>
-       <p><span class="chip">${esc(ui('inProgressPhase', { phase: tr(latest.phase_label) }))}</span></p>
-       <p>${esc(scoreText(ui('initialA'), scores.initial))}<br>${esc(scoreText(ui('finalA'), scores.final))}</p>
-       <div class="actions">
-         <button class="primary" type="button" data-action="continue" data-session="${esc(latest.session.id)}">${esc(ui('continue'))}</button>
-         <button class="secondary" type="button" data-action="repeat" data-index="${latestIndex}">${esc(ui('startAnother'))}</button></div>
-       <p class="note">${esc(ui('newSessionNote'))}</p>`;
+  const sessionCard = (entry, index, current) => {
+    const { session, report } = entry;
+    const label = tr(entry.phase_label);
+    const status = report?.overall ? chip(report.overall) : `<span class="chip">${esc(
+      session.complete ? ui('complete') : label ? ui('inProgressPhase', { phase: label }) : ui('inProgress')
+    )}</span>`;
+    const metrics = report?.metrics ?? entry.metrics ?? [];
+    const action = report ? 'report' : 'continue';
+    return `<article class="session-row">
+      <div><h3>${esc(sessionTitle(index, session))}</h3>${status}
+        ${metrics.length ? `<ul class="metric-list">${metrics.map(({ label, score }) =>
+          `<li>${esc(scoreText(tr(label), score))}</li>`).join('')}</ul>` : ''}</div>
+      <div class="actions">
+        <button class="${current ? 'primary' : 'secondary'}" type="button" data-action="${action}"
+          data-index="${index}" data-session="${esc(session.id)}">${esc(ui(report ? 'viewReport' : 'continue'))}</button>
+        ${current ? `<button class="ghost" type="button" data-action="repeat" data-index="${index}">
+          ${esc(ui(report ? 'repeatNew' : 'startAnother'))}</button>` : ''}</div></article>`;
+  };
 
-  const doneHtml = done ? `<section class="card"><h2>${esc(ui('resultsFrom', { n: doneIndex + 1 }))}</h2>
-      ${doneIndex !== latestIndex ? `<p class="note">${esc(ui('resultsNote', { m: latestIndex + 1 }))}</p>` : ''}
-      ${meter(ui('initialCorrect'), done.report.initial)}${meter(ui('finalCorrect'), done.report.final, 'final')}
-      ${objectiveRows(done.report, false)}
-      <div class="cols">
-        <div><h3>${esc(ui('strengths'))}</h3>${listHtml(done.report.strengths)}</div>
-        <div><h3>${esc(ui('weaknesses'))}</h3>${listHtml(done.report.weaknesses)}</div>
-      </div>
-      <div class="callout"><h3>${esc(ui('nextStep'))}</h3><p>${rich(tr(done.report.next_step))}</p></div></section>` : '';
-
-  const rows = sessions.map((s, i) => {
-    const initial = s.report ? s.report.initial : (s.scores || {}).initial;
-    const fin = s.report ? s.report.final : (s.scores || {}).final;
-    return `<tr><td>${esc(ui('attemptN', { n: i + 1 }))}<br><span class="small">${esc(formatTime(s.session.started_at))}</span></td>
-      <td>${s.report ? chip(s.report.overall) : `<span class="chip">${esc(ui('inProgressPhase', { phase: tr(s.phase_label) }))}</span>`}</td>
-      <td>${correctCell(initial)}</td><td>${correctCell(fin)}</td>
-      <td>${s.report
-        ? `<button class="ghost" type="button" data-action="report" data-index="${i}" data-session="${esc(s.session.id)}">${esc(ui('viewReport'))}</button>`
-        : `<button class="ghost" type="button" data-action="continue" data-session="${esc(s.session.id)}">${esc(ui('continue'))}</button>`}</td></tr>`;
-  }).join('');
-
-  app.innerHTML = `<section class="card"><h1>${esc(ui('dashTitle', { name: d.student }))}</h1>
-      <h2>${esc(ui('status'))}</h2>${statusCard}</section>
-    ${doneHtml}
-    <section class="card"><h2>${esc(ui('history'))}</h2>
-      <div style="overflow-x:auto"><table class="history"><thead><tr><th>${esc(ui('sessionCol'))}</th><th>${esc(ui('statusCol'))}</th>
-        <th>${esc(ui('initialCol'))}</th><th>${esc(ui('finalCol'))}</th><th></th></tr></thead>
-      <tbody>${rows}</tbody></table></div>
-      <div class="actions"><button class="ghost" type="button" data-action="entry">${esc(ui('newSession'))}</button></div></section>`;
+  app.innerHTML = `<section class="card dashboard-hero">${heading}
+      <h2>${esc(ui('status'))}</h2>${sessionCard(latest, sessions.length - 1, true)}</section>
+    ${completed ? `<section class="card"><h2>${esc(ui('resultsFrom', { n: sessions.indexOf(completed) + 1 }))}</h2>
+      ${reportMetrics(completed.report.metrics)}
+      ${completed.report.objectives?.length ? `<details class="dashboard-details">
+        <summary>${esc(ui('objectives'))}</summary>${objectiveRows(completed.report, false)}</details>` : ''}
+      ${completed.report.next_step ? `<div class="callout"><h3>${esc(ui('nextStep'))}</h3>
+        <p>${rich(tr(completed.report.next_step))}</p></div>` : ''}</section>` : ''}
+    ${sessions.length > 1 ? `<section class="card"><h2>${esc(ui('history'))}</h2>
+      ${sessions.slice(0, -1).reverse().map((entry, index) => sessionCard(entry, sessions.length - 2 - index, false)).join('')}</section>` : ''}`;
 }
 
 // --------------------------------------------------------------------- start
