@@ -506,6 +506,13 @@ mod tests {
             "answer must not be given away"
         );
         assert_eq!(item_id(&screen), first_item);
+        assert_eq!(harness.coordinator.current(&id).unwrap(), screen);
+        let invalid = harness.coordinator.respond(&id, &item.id, "").unwrap();
+        assert_eq!(
+            feedback(&invalid).get("invalid").and_then(Value::as_bool),
+            Some(true)
+        );
+        assert_eq!(harness.coordinator.current(&id).unwrap(), screen);
         // Additive seen before in the initial assessment: a targeted
         // explanation is queued after this item.
         let screen = harness
@@ -517,6 +524,14 @@ mod tests {
             Some(true)
         );
         assert_eq!(kind(&screen), "explanation");
+        assert!(
+            harness
+                .coordinator
+                .current(&id)
+                .unwrap()
+                .get("feedback")
+                .is_none()
+        );
         assert_eq!(
             screen
                 .get("misconception")

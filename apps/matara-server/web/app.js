@@ -6,6 +6,8 @@
 
 const UI = {
   sv: {
+    loadFailed: 'Det gick inte att öppna MÄTARA.', tryLoading: 'Försök igen',
+    noTopics: 'Det finns inga tillgängliga områden för det här ämnet.',
     activity: 'Ditt lärpass', skip: 'Till innehållet', scores: 'Resultat', unsupported: 'Den här aktiviteten kan inte visas.',
     entryTitle: 'Börja lära dig',
     entryLead: 'Välj vad du vill arbeta med i det här passet.',
@@ -48,6 +50,8 @@ const UI = {
     repeatNew: 'Gör om (nytt pass)', initialCol: 'Kartläggning, rätt', finalCol: 'Slutprov, rätt', sessionCol: 'Pass',
   },
   ar: {
+    loadFailed: 'تعذّر فتح MÄTARA.', tryLoading: 'حاول مرة أخرى',
+    noTopics: 'لا توجد موضوعات متاحة لهذه المادة.',
     activity: 'جلسة التعلّم', skip: 'انتقل إلى المحتوى', scores: 'النتائج', unsupported: 'يتعذّر عرض هذا النشاط.',
     entryTitle: 'ابدأ التعلّم',
     entryLead: 'اختر ما تريد العمل عليه في هذه الجلسة.',
@@ -169,7 +173,14 @@ function fail(error) {
 async function busy(task) {
   if (state.busy) return;
   state.busy = true;
-  try { await task(); } catch (error) { fail(error); } finally { state.busy = false; }
+  try {
+    await task();
+  } catch (error) {
+    if (state.view.type === 'loading') setView({ type: 'load-error' });
+    fail(error);
+  } finally {
+    state.busy = false;
+  }
 }
 
 // ---------------------------------------------------------------- navigation
@@ -253,6 +264,7 @@ async function submitAnswer(item, answer) {
   const payload = await api('POST', `/api/sessions/${enc(state.session)}/respond`, { item: item.id, answer });
   const feedback = payload.screen.feedback || {};
   if (feedback.invalid) {
+    state.view.validation = feedback.message;
     $('.fb-inline').textContent = tr(feedback.message);
   } else if (feedback.recorded) {
     toast(ui('recorded'), 'ok');
@@ -298,12 +310,15 @@ function render() {
   dash.hidden = !state.student || state.view.type === 'dashboard';
   dash.textContent = ui('dashboard');
   const fresh = $('#nav-new');
-  fresh.hidden = state.view.type === 'entry' || state.view.type === 'loading';
+  fresh.hidden = ['entry', 'loading', 'load-error'].includes(state.view.type);
   fresh.textContent = ui('newSession');
 
   const app = $('#app');
   const view = state.view;
-  if (view.type === 'loading') app.innerHTML = `<p class="muted center">${esc(ui('loading'))}</p>`;
+  if (view.type === 'loading') app.innerHTML = `<p class="muted center" role="status">${esc(ui('loading'))}</p>`;
+  else if (view.type === 'load-error') app.innerHTML = `<section class="card">
+    <h1>${esc(ui('loadFailed'))}</h1>
+    <button class="primary" type="button" data-action="resume">${esc(ui('tryLoading'))}</button></section>`;
   else if (view.type === 'entry') renderEntry(app);
   else if (view.type === 'screen') renderScreen(app, view);
   else if (view.type === 'answered') renderAnswered(app, view);
@@ -430,13 +445,14 @@ function objectivesHtml(objectives, curriculum) {
 
 function renderEntry(app) {
   const subjects = (state.catalog && state.catalog.subjects) || [];
-  const name = state.student || 'Sara';
+  const draft = state.view.draft || {};
+  const name = draft.student ?? state.student ?? 'Sara';
   const active = Boolean(state.session && state.meta && !state.meta.complete);
   app.innerHTML = `<div class="entry">
     <section class="card">
       <h1 class="hero-title">${esc(ui('entryTitle'))}</h1>
       <p class="muted">${esc(ui('entryLead'))}</p>
-      <form id="entry-form" class="form-grid" novalidate>
+      <form id="entry-form" class="form-grid">
         <label class="field wide">${esc(ui('name'))}<input name="student" maxlength="40" required value="${esc(name)}" autocomplete="nickname"></label>
         <label class="field">${esc(ui('grade'))}<select name="grade">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((g) => `<option value="${g}" ${g === 6 ? 'selected' : ''}>${esc(ui('gradeN', { n: g }))}</option>`).join('')}</select></label>
         <label class="field">${esc(ui('subject'))}<select name="subject">${subjects.map((s) => `<option value="${esc(s.id)}">${esc(UI[state.lang]['subject_' + s.id] || s.name)}</option>`).join('')}</select></label>
@@ -453,20 +469,25 @@ function renderEntry(app) {
   </div>`;
 
   const form = $('#entry-form');
-  const updateTopics = () => {
+  form.grade.value = draft.grade ?? '6';
+  if (subjects.some((subject) => subject.id === draft.subject)) form.subject.value = draft.subject;
+  const updateTopics = (selectedTopic) => {
     const subject = subjects.find((s) => s.id === form.subject.value);
     const topics = subject ? subject.topics : [];
     form.topic.innerHTML = topics.map((t) => `<option value="${esc(t.id)}">${esc(tr(t.title))} (${esc(ui('gradeN', { n: t.grade }))})</option>`).join('');
+    if (topics.some((topic) => topic.id === selectedTopic)) form.topic.value = selectedTopic;
+    form.topic.disabled = !topics.length;
+    $('button[type="submit"]', form).disabled = !topics.length;
     updateInfo();
   };
   const updateInfo = () => {
     const subject = subjects.find((s) => s.id === form.subject.value);
     const topic = subject && subject.topics.find((t) => t.id === form.topic.value);
-    $('#topic-info').innerHTML = topic ? `<h2>${esc(tr(topic.title))}</h2>${curriculumHtml(topic.curriculum)}${objectivesHtml(topic.objectives, topic.curriculum)}` : '';
+    $('#topic-info').innerHTML = topic ? `<h2>${esc(tr(topic.title))}</h2>${curriculumHtml(topic.curriculum)}${objectivesHtml(topic.objectives, topic.curriculum)}` : `<p>${esc(ui('noTopics'))}</p>`;
   };
-  form.subject.addEventListener('change', updateTopics);
+  form.subject.addEventListener('change', () => updateTopics());
   form.topic.addEventListener('change', updateInfo);
-  updateTopics();
+  updateTopics(draft.topic);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form));
@@ -589,6 +610,7 @@ function normalizeDigits(value) {
 
 function wireQuestion(item, view) {
   const form = $('#response-form');
+  $('.fb-inline', form).textContent = tr(view.validation);
   const controls = $$('input, textarea', form);
   controls.forEach((control, index) => {
     const draft = view.draft?.[index];
@@ -598,6 +620,7 @@ function wireQuestion(item, view) {
     }
   });
   form.addEventListener('input', () => {
+    view.validation = null;
     view.draft = controls.map((control) => control.name === 'choice' ? control.checked : control.value);
     $('.fb-inline', form).textContent = '';
   });
@@ -749,6 +772,8 @@ function renderDashboard(app, { student, sessions }) {
 // --------------------------------------------------------------------- start
 
 $$('.lang button').forEach((button) => button.addEventListener('click', () => {
+  const entry = $('#entry-form');
+  if (entry) state.view.draft = Object.fromEntries(new FormData(entry));
   state.lang = button.dataset.lang;
   store.set('matara.lang', state.lang);
   $('#toast').hidden = true;

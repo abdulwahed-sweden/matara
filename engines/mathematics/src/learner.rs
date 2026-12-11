@@ -64,6 +64,7 @@ struct Active {
     phase: Phase,
     wrong_attempts: u8,
     misconceptions: BTreeSet<Misconception>,
+    retry_feedback: Option<Value>,
 }
 
 impl Active {
@@ -73,6 +74,7 @@ impl Active {
             phase,
             wrong_attempts: 0,
             misconceptions: BTreeSet::new(),
+            retry_feedback: None,
         }
     }
 }
@@ -208,6 +210,11 @@ impl Learner {
             ),
         ];
         fields.extend(self.screen_fields());
+        if let Screen::Question(active) = &self.screen {
+            if let Some(feedback) = &active.retry_feedback {
+                fields.push(("feedback", feedback.clone()));
+            }
+        }
         Value::object(fields)
     }
 
@@ -355,7 +362,10 @@ impl Learner {
                     Value::from(PRACTICE_ATTEMPTS - active.wrong_attempts),
                 ),
             ]);
+            let feedback = Value::object(fields);
+            active.retry_feedback = Some(feedback.clone());
             self.screen = Screen::Question(Box::new(active.clone()));
+            return feedback;
         } else {
             self.record(
                 active,
