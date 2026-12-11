@@ -3,6 +3,7 @@
 pub mod contracts;
 pub mod registry;
 pub mod session;
+pub mod source;
 pub mod value;
 
 /// The official product name.

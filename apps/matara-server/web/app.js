@@ -12,6 +12,7 @@ const UI = {
     name: 'Namn eller smeknamn', grade: 'Årskurs', subject: 'Ämne', topic: 'Område',
     start: 'Börja lära dig', gradeN: 'Årskurs {n}', resume: 'Fortsätt där du var',
     curriculum: 'Koppling till kursplanen', objectives: 'Lärandemål (MÄTARA:s tolkning)',
+    officialExcerpt: 'Utdrag ur kursplanen', interpretation: 'MÄTARA:s tolkning',
     framework: 'Läroplan', cSubject: 'Ämne', stage: 'Stadium', area: 'Område',
     viewDashboard: 'Visa min översikt',
     submit: 'Svara', next: 'Nästa', attempt: 'Försök {a} av {m}',
@@ -56,6 +57,7 @@ const UI = {
     name: 'الاسم أو اللقب', grade: 'الصف', subject: 'المادة', topic: 'الموضوع',
     start: 'ابدأ التعلّم', gradeN: 'الصف {n}', resume: 'تابع من حيث توقفت',
     curriculum: 'الصلة بالمنهج', objectives: 'أهداف التعلّم (تفسير MÄTARA)',
+    officialExcerpt: 'مقتطف من المنهج', interpretation: 'تفسير MÄTARA',
     framework: 'المنهج', cSubject: 'المادة', stage: 'المرحلة', area: 'المجال',
     viewDashboard: 'عرض لوحتي',
     submit: 'أجب', next: 'التالي', attempt: 'المحاولة {a} من {m}',
@@ -387,17 +389,36 @@ function misconceptionCard(m) {
 
 function curriculumHtml(c) {
   if (!c) return '';
+  const source = c.source;
+  const requirement = c.requirement;
+  const citation = requirement && source && source.url.startsWith('https://')
+    ? `<div id="curriculum-requirement">
+        <h4>${esc(ui('officialExcerpt'))}</h4>
+        <blockquote lang="${esc(source.language)}" dir="ltr">${esc(requirement.excerpt)}</blockquote>
+        <p class="small"><a href="${esc(source.url)}">${esc(source.authority)} · ${esc(source.edition)}</a>
+        <bdi lang="${esc(source.language)}">${esc(requirement.ref.locator)}</bdi></p>
+      </div>` : '';
   return `<div class="curriculum"><h3>${esc(ui('curriculum'))}</h3><dl>
     <dt>${esc(ui('framework'))}</dt><dd>${esc(c.framework)}</dd>
     <dt>${esc(ui('cSubject'))}</dt><dd>${esc(c.subject)}</dd>
     <dt>${esc(ui('stage'))}</dt><dd>${esc(c.stage)}</dd>
     <dt>${esc(ui('area'))}</dt><dd>${esc(c.area)}</dd></dl>
-    <p class="note">${esc(tr(c.note))}</p></div>`;
+    ${citation}<p class="note">${esc(tr(c.note))}</p></div>`;
 }
 
-function objectivesHtml(objectives) {
+function curriculumMappingHtml(mapping, curriculum) {
+  const reference = mapping?.requirement;
+  const passage = curriculum?.requirement?.ref;
+  if (!reference || !passage || reference.source_id !== passage.source_id
+      || reference.revision !== passage.revision || reference.locator !== passage.locator) return '';
+  return `<p class="small">${esc(ui('interpretation'))} · ${esc(tr(mapping.interpretation))}
+    <a href="#curriculum-requirement">${esc(ui('officialExcerpt'))}</a></p>`;
+}
+
+function objectivesHtml(objectives, curriculum) {
   if (!objectives || !objectives.length) return '';
-  return `<h3>${esc(ui('objectives'))}</h3><ol class="objective-list">${objectives.map((o) => `<li>${esc(tr(o.title))}</li>`).join('')}</ol>`;
+  return `<h3>${esc(ui('objectives'))}</h3><ol class="objective-list">${objectives.map((o) => `<li>${esc(tr(o.title))}
+    ${curriculumMappingHtml(o.curriculum_mapping, curriculum)}</li>`).join('')}</ol>`;
 }
 
 function renderEntry(app) {
@@ -434,7 +455,7 @@ function renderEntry(app) {
   const updateInfo = () => {
     const subject = subjects.find((s) => s.id === form.subject.value);
     const topic = subject && subject.topics.find((t) => t.id === form.topic.value);
-    $('#topic-info').innerHTML = topic ? `<h2>${esc(tr(topic.title))}</h2>${curriculumHtml(topic.curriculum)}${objectivesHtml(topic.objectives)}` : '';
+    $('#topic-info').innerHTML = topic ? `<h2>${esc(tr(topic.title))}</h2>${curriculumHtml(topic.curriculum)}${objectivesHtml(topic.objectives, topic.curriculum)}` : '';
   };
   form.subject.addEventListener('change', updateTopics);
   form.topic.addEventListener('change', updateInfo);
@@ -469,7 +490,7 @@ function renderAnswered(app, view) {
 
 function infoHtml(screen) {
   return `<h1>${esc(tr(screen.title))}</h1>${(screen.blocks || []).map(blockHtml).join('')}
-    ${objectivesHtml(screen.objectives)}${curriculumHtml(screen.curriculum)}${actionButton(screen)}`;
+    ${objectivesHtml(screen.objectives, screen.curriculum)}${curriculumHtml(screen.curriculum)}${actionButton(screen)}`;
 }
 
 function summaryHtml(screen) {
@@ -485,11 +506,12 @@ function lessonHtml(screen) {
   const lesson = screen.lesson;
   const sections = lesson.sections.map((s) => `<details class="lesson-sec ${s.focus ? 'focus' : ''}" ${s.focus ? 'open' : ''}>
       <summary><span>${esc(tr(s.title))}</span><span class="chip ${s.focus ? '' : 'secure'}">${esc(ui(s.focus ? 'focus' : 'review'))}</span></summary>
-      <div class="content">${s.blocks.map(blockHtml).join('')}</div></details>`).join('');
+      <div class="content">${s.blocks.map(blockHtml).join('')}
+        ${curriculumMappingHtml(s.curriculum_mapping, lesson.curriculum)}</div></details>`).join('');
   const mis = lesson.misconceptions.length
     ? `<h3>${esc(ui('commonMistakes'))}</h3>${lesson.misconceptions.map(misconceptionCard).join('')}`
     : '';
-  return `<h1>${esc(tr(screen.topic))}</h1><p>${esc(tr(lesson.intro))}</p>${sections}${mis}${actionButton(screen)}`;
+  return `<h1>${esc(tr(screen.topic))}</h1><p>${esc(tr(lesson.intro))}</p>${sections}${mis}${curriculumHtml(lesson.curriculum)}${actionButton(screen)}`;
 }
 
 function explanationHtml(screen) {
@@ -602,6 +624,7 @@ function objectiveRows(report, withEvidence) {
   return report.objectives.map((row) => `<article class="obj-row"><header><h3>${esc(tr(row.objective.title))}</h3>
       <div class="change"><span class="small">${esc(ui('masteryStatus'))}:</span> ${chip(row.status)}</div></header>
       <p>${esc(tr(row.reasoning))}</p>
+      ${withEvidence ? curriculumMappingHtml(row.objective.curriculum_mapping, report.curriculum) : ''}
       ${withEvidence ? `<details><summary>${esc(ui('evidence'))}</summary><ul class="evidence">${row.evidence.map(evidenceHtml).join('')}</ul></details>` : ''}
     </article>`).join('');
 }

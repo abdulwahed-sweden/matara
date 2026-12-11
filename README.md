@@ -112,7 +112,7 @@ Working prototype with one subject and one topic.
   - an evidence-based mastery report.
 - A local web interface in Swedish and Arabic, served by `apps/matara-server`.
 
-**What runs locally and what does not:** all teaching and assessment logic is rule-based and runs locally. No AI model is used. The curriculum link is a reference to an Lgr22 area, not a quotation, and the content has not been validated by Skolverket.
+All teaching and assessment logic is rule-based and runs locally. No AI model is used. The topic, lesson, and report show a verified excerpt from Skolverket’s Lgr22 syllabus and the Mathematics Engine’s interpretation for each objective. Skolverket has not reviewed the mappings or learning content.
 
 **Not yet implemented:**
 

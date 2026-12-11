@@ -99,15 +99,21 @@ fn complete_learning_journey_over_http() {
     assert_eq!(status, 201, "{body}");
     assert!(body.contains("سارة"));
     let id = session_id(&body);
+    let intro = common::Json::parse(&body);
 
     let mut body = body;
     let mut kinds = Vec::new();
+    let mut lesson = None;
     for _ in 0..300 {
         if body.contains("\"complete\":true") {
             break;
         }
-        let kind = string_after(&body, "\"screen\":{", "kind").unwrap();
-        kinds.push(kind.clone());
+        let payload = common::Json::parse(&body);
+        let kind = payload.at("screen.kind").str();
+        kinds.push(kind.to_owned());
+        if kind == "lesson" {
+            lesson = Some(payload.clone());
+        }
         let (status, next) = if kind == "question" {
             let item = string_after(&body, "\"item\":{", "id").unwrap();
             let format = string_after(&body, "\"item\":{", "format").unwrap();
@@ -139,6 +145,49 @@ fn complete_learning_journey_over_http() {
     assert!(report.contains("\"mastery_results\""));
     assert!(report.contains("\"rule\""));
     assert!(report.contains("Ingen AI-modell"));
+    let report_json = common::Json::parse(&report);
+    let curriculum = report_json.at("curriculum");
+    let lesson = lesson.unwrap();
+    assert_eq!(curriculum, intro.at("screen.curriculum"));
+    assert_eq!(curriculum, lesson.at("screen.lesson.curriculum"));
+    assert_eq!(
+        curriculum.at("requirement.ref.source_id"),
+        curriculum.at("source.id")
+    );
+    assert_eq!(
+        curriculum.at("requirement.ref.revision"),
+        curriculum.at("source.revision")
+    );
+    assert_eq!(curriculum.at("source.revision").str(), "14");
+    assert_eq!(curriculum.at("source.authority").str(), "Skolverket");
+    assert!(curriculum.at("source.url").str().ends_with("&v=14"));
+    assert_eq!(
+        curriculum.at("requirement.ref.locator").str(),
+        "Centralt innehåll › I årskurs 4–6 › Taluppfattning och tals användning › 1"
+    );
+    assert_eq!(
+        curriculum.at("requirement.excerpt").str(),
+        "Rationella tal, däribland negativa tal, och deras egenskaper samt hur talen kan delas upp och användas."
+    );
+
+    let objectives = intro.at("screen.objectives").list();
+    let sections = lesson.at("screen.lesson.sections").list();
+    let rows = report_json.at("objectives").list();
+    assert_eq!(objectives.len(), 5);
+    assert_eq!(sections.len(), objectives.len());
+    assert_eq!(rows.len(), objectives.len());
+    for ((objective, section), row) in objectives.iter().zip(sections).zip(rows) {
+        assert_eq!(row.at("objective"), objective);
+        assert_eq!(row.at("result.objective"), objective.at("ref"));
+        assert_eq!(section.at("objective"), objective.at("id"));
+        let mapping = objective.at("curriculum_mapping");
+        assert_eq!(section.at("curriculum_mapping"), mapping);
+        assert_eq!(mapping.at("requirement"), curriculum.at("requirement.ref"));
+        for language in ["sv", "ar"] {
+            let interpretation = mapping.at(&format!("interpretation.{language}")).str();
+            assert!(!interpretation.is_empty());
+        }
+    }
     // Guessing does not produce mastery of the topic.
     let overall = string_after(&report, "\"overall\":{", "id").unwrap();
     assert_ne!(overall, "mastered");
