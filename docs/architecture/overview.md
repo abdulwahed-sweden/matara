@@ -1,28 +1,48 @@
-# System Architecture
+# MÄTARA System Architecture
 
-## 1. Application Layer
+## 1. Architectural Model
 
-Provides application entry points and external interfaces.
+MÄTARA follows a modular architecture built around independent
+specialized educational engines.
 
-## 2. Core Layer
+The system does not rely on a centralized educational brain.
+Each engine owns its subject-specific educational intelligence.
 
-Defines shared domain contracts, system identity, and technical
-coordination.
+## 2. Application Layer
 
-The core does not make subject-specific educational decisions.
+Provides the entry points through which students, administrators,
+and authorized external systems interact with MÄTARA.
 
-## 3. Specialized Engines
+## 3. Core Layer
 
-Each engine independently manages its subject-specific:
+Provides shared technical foundations:
 
-- Knowledge models
-- Learning sequences
-- Instructional methods
+- System identity
+- Shared contracts
+- Component coordination
+- Configuration
+- Access boundaries
+
+The core must not own subject-specific educational reasoning.
+
+## 4. Specialized Engine Layer
+
+Each specialized engine independently manages its educational domain.
+
+Responsibilities may include:
+
+- Knowledge representation
+- Learning objective analysis
+- Learning sequence design
+- Instructional methodology
 - Practice generation
 - Assessment design
 - Mastery measurement
+- Subject-specific quality validation
 
-## 4. Shared Services
+Engine boundaries must be defined before implementation.
+
+## 5. Shared Services Layer
 
 Provides reusable technical capabilities:
 
@@ -33,26 +53,80 @@ Provides reusable technical capabilities:
 - Data exchange
 - Validation
 
-## 5. Curriculum Domain
+Shared services support engines without controlling their
+educational decisions.
 
-Manages curriculum structures, standards, objectives, and mappings.
+## 6. Curriculum Domain
 
-Curriculum-specific information must remain configurable data.
+Manages:
 
-## 6. Learning Materials Domain
+- Curriculum profiles
+- Official standards
+- Learning objectives
+- Competency requirements
+- Curriculum mappings
 
-Manages textbook references, material mappings, teacher assignments,
-and classroom context.
+Curriculum content must remain configurable and separate
+from application logic.
 
-## 7. Student Learning Domain
+## 7. Learning Materials Domain
 
-Manages student learning records, mastery evidence, and progress.
+Manages:
 
-## 8. Integrations
+- Textbook identification
+- Textbook and curriculum mapping
+- Learning resources
+- Teacher assignments
+- Classroom context
 
-Connects authorized external sources and services.
+Educational materials are references and learning resources.
+They do not replace official curriculum requirements.
 
-## Architectural Rule
+## 8. Student Learning Domain
 
-Specialized engines retain ownership of their educational logic.
-Shared infrastructure must not become a centralized educational brain.
+Manages:
+
+- Student learning profiles
+- Learning history
+- Assessment records
+- Mastery evidence
+- Progress tracking
+
+Student records must be traceable and protected.
+
+## 9. Integration Layer
+
+Connects authorized external sources, educational resources,
+and supporting services.
+
+External integrations must respect access permissions,
+source reliability, and applicable usage rights.
+
+## 10. Infrastructure Layer
+
+Provides technical foundations such as:
+
+- Data persistence
+- Security
+- Logging
+- Monitoring
+- System reliability
+
+## 11. Architectural Principles
+
+- Specialized engines own their educational logic.
+- Shared services must remain educationally neutral.
+- Curriculum requirements must be traceable.
+- Learning activities and assessments must be aligned.
+- Mastery claims must be supported by evidence.
+- External sources must be identifiable and verifiable.
+- Components must communicate through explicit contracts.
+- New domains must be added without destabilizing existing ones.
+
+## 12. Current Scope
+
+The current development phase focuses on architecture,
+foundational contracts, and the Rust workspace.
+
+Subject engines and educational integrations will be
+specified before implementation.

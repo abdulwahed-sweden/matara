@@ -2,50 +2,69 @@
 
 **An Intelligent Learning and Mastery Measurement System**
 
-MÄTARA is a modular educational intelligence system designed to
-analyze learning requirements, structure knowledge, support
-personalized learning, and measure student mastery.
-
 ## Vision
 
-Build a reliable and extensible system that connects:
+MÄTARA is a modular educational intelligence system designed to
+connect curriculum requirements, learning materials, specialized
+subject intelligence, assessment, and student mastery.
 
-- Curriculum requirements
-- Learning objectives
-- Educational materials
-- Specialized subject engines
-- Learning activities
-- Assessment and examination requirements
-- Student mastery and progress
+Its purpose is to help learners develop genuine understanding
+and measurable mastery of knowledge and skills.
 
-## Architecture
+## Mission
 
-MÄTARA follows a modular Rust workspace architecture.
+To build an extensible system that:
 
-Each specialized engine owns its subject-specific educational
-reasoning, learning methodology, and assessment logic.
+- Analyzes educational requirements.
+- Organizes knowledge and learning objectives.
+- Generates appropriate learning experiences.
+- Connects instruction, practice, and assessment.
+- Measures student understanding and mastery.
+- Tracks learning progress through evidence.
 
-Shared services provide technical capabilities without replacing
-the educational decision-making of specialized engines.
+## Architectural Philosophy
+
+MÄTARA is built around independent specialized engines.
+
+Each engine owns its subject-specific educational reasoning,
+learning methodology, and assessment logic.
+
+Shared services provide common technical capabilities.
+They do not replace or centralize the educational intelligence
+of specialized engines.
 
 ## Core Principles
 
-- Subject-specific intelligence
-- Independent and modular engines
-- Evidence-based learning and assessment
-- Curriculum alignment
-- Traceable learning outcomes
-- Security and reliability
-- Extensibility and maintainability
+- Independent specialized intelligence.
+- Curriculum alignment.
+- Evidence-based assessment.
+- Instruction-to-assessment consistency.
+- Measurable learning mastery.
+- Traceability and transparency.
+- Security and reliability.
+- Modularity and extensibility.
 
-## Technology
+## Technology Foundation
 
 - Rust
 - Cargo Workspace
 
+## Project Structure
+
+- `apps/` — Application entry points.
+- `core/` — Core contracts and technical coordination.
+- `engines/` — Specialized educational engines.
+- `shared-services/` — Reusable technical services.
+- `curriculum/` — Curriculum structures and objectives.
+- `learning-materials/` — Textbooks and learning resources.
+- `student-learning/` — Student learning records and mastery.
+- `integrations/` — External integrations.
+- `infrastructure/` — Technical infrastructure.
+- `docs/` — Architecture and technical documentation.
+
 ## Project Status
 
-Early architecture and foundation development.
+Early foundation and architecture development.
 
 ## License
 
