@@ -7,8 +7,16 @@ name = "matara-core"
 version = "0.1.0"
 
 [[package]]
+name = "matara-mathematics"
+version = "0.1.0"
+dependencies = [
+ "matara-core",
+]
+
+[[package]]
 name = "matara-server"
 version = "0.1.0"
 dependencies = [
  "matara-core",
+ "matara-mathematics",
 ]

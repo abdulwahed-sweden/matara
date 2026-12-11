@@ -1,0 +1,12 @@
+[package]
+name = "matara-mathematics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+matara-core = { path = "../../core/matara-core" }
+
+[lints]
+workspace = true

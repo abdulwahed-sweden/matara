@@ -7,6 +7,7 @@ rust-version.workspace = true
 
 [dependencies]
 matara-core = { path = "../../core/matara-core" }
+matara-mathematics = { path = "../../engines/mathematics" }
 
 [lints]
 workspace = true

@@ -2,8 +2,8 @@
 
 **Specialized Intelligence with a Shared General Workflow**
 
-**Status:** Proposed Architecture  
-**Version:** 1.0  
+**Status:** Accepted. The engine contracts, registry, session coordinator, and Mathematics Engine are implemented.  
+**Version:** 1.1  
 **Project:** MÄTARA — An Intelligent Learning and Mastery Measurement System
 
 ---
@@ -80,6 +80,8 @@ Its responsibilities include:
 - System configuration.
 - Access control and permissions.
 - Communication between platform components.
+
+Engine registration and request routing are implemented by the Engine Registry (`EngineRegistry` in `core/matara-core`). It registers engines under unique ids and routes each request to the named engine, answering `Unsupported` itself when that engine has not declared the requested capability. It inspects only identity and capabilities, never request content. See [Engine Contracts](engine-contracts.md#6-engine-registry-and-routing).
 
 The Core must not own subject-specific educational reasoning.
 
@@ -357,18 +359,19 @@ Independent engines require a common communication foundation.
 
 MÄTARA therefore defines shared contracts that standardize communication without standardizing internal educational intelligence.
 
-Initial contract categories include:
+The contract system is deliberately small. It consists of five contracts, implemented in `core/matara-core` (`matara_core::contracts`):
 
-| Contract            | Responsibility                                                    |
-| ------------------- | ----------------------------------------------------------------- |
-| Engine Identity     | Identifies an engine, its version, and its domain.                |
-| Capability Contract | Describes the capabilities supported by an engine.                |
-| Input Contract      | Defines accepted requests and input structures.                   |
-| Output Contract     | Defines the structure of returned results.                        |
-| Workflow Contract   | Defines interaction with the shared workflow.                     |
-| Evidence Contract   | Defines how supporting evidence is referenced and exchanged.      |
-| Assessment Contract | Defines the exchange of assessment results.                       |
-| Mastery Contract    | Defines the exchange of mastery outcomes and supporting evidence. |
+| Contract                | Responsibility                                                          |
+| ----------------------- | ----------------------------------------------------------------------- |
+| Engine Identity         | Identifies an engine, its version, and its educational domain.          |
+| Engine Capabilities     | Declares the operations an engine supports.                             |
+| Request and Response    | Carries tasks to an engine and returns correlated results with status.  |
+| Evidence and Assessment | Exchanges assessment outcomes, feedback, and evidence references.       |
+| Mastery Result          | Reports mastery decisions with evidence, learning gaps, and next steps. |
+
+Workflow interaction is covered by an optional workflow stage on each request rather than a separate contract. Input and output structures are covered by Request and Response.
+
+The specification of each contract is in [Engine Contracts](engine-contracts.md).
 
 Contracts must define communication boundaries, not internal implementation details.
 
@@ -539,16 +542,16 @@ This document defines the architectural direction, not the complete implementati
 
 The following elements must be designed and approved before implementing individual engines:
 
-1. Engine lifecycle and registration model.
-2. Engine capability discovery.
-3. Shared workflow orchestration boundaries.
-4. Input and output contract structures.
-5. Evidence and assessment data contracts.
-6. Mastery result representation.
-7. Cross-engine communication rules.
-8. Versioning and compatibility strategy.
-9. Engine-specific internal architecture.
-10. Security and permission boundaries.
+1. Engine lifecycle model.
+2. Shared workflow orchestration boundaries.
+3. Cross-engine communication rules.
+4. Versioning and compatibility strategy.
+5. Engine-specific internal architecture.
+6. Security and permission boundaries.
+
+The basic contract structures, the engine registry, and the learning session coordinator are implemented; see [Engine Contracts](engine-contracts.md).
+
+The first specialized engine, the [Mathematics Engine](../engines/mathematics.md), is implemented for one topic. It follows the shared workflow with its own stages: initial assessment, lesson, adaptive practice, final assessment, and mastery report. All of its educational logic lives in its own crate.
 
 No specialized engine should be implemented until its responsibilities, interfaces, internal structure, and relationship with the shared workflow have been sufficiently specified.
 

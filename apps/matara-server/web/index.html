@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="sv" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MÄTARA</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="MÄTARA">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M8 22V10l8 7 8-7v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>MÄTARA</strong><small class="tagline"></small></span>
+      </a>
+      <nav class="top-actions">
+        <button id="nav-dashboard" class="ghost" type="button" hidden></button>
+        <button id="nav-new" class="ghost" type="button" hidden></button>
+        <div class="lang" role="group" aria-label="Språk / اللغة">
+          <button type="button" data-lang="sv">Svenska</button>
+          <button type="button" data-lang="ar">العربية</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <div id="toast" role="status" hidden></div>
+  <footer class="foot"><p id="foot"></p></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -44,12 +44,45 @@ of specialized engines.
 - Security and reliability.
 - Modularity and extensibility.
 
+## Run the Prototype
+
+Requirements: a Rust toolchain (stable, 1.85 or newer). No database, API key, or other setup is needed.
+
+```sh
+cargo run -p matara-server
+```
+
+Then open <http://127.0.0.1:7878> in a browser. To use another address, set `MATARA_ADDR`, for example `MATARA_ADDR=127.0.0.1:8080 cargo run -p matara-server`.
+
+A sample student profile (Sara, grade 6, Mathematics, *Likvärdiga bråk*) is prefilled. A session runs through these steps:
+
+1. Start learning. You take an initial assessment of 10 questions.
+2. Read the summary, then the personalized lesson. Sections marked *Fokus för dig* follow from your answers.
+3. Practice. Wrong answers get an explanation, the likely misconception, and a hint. You can try again; the solution appears after the third attempt. The engine chooses the next exercise from your errors.
+4. Take the final assessment of 10 new questions.
+5. Read the mastery report, then open *Översikt* (dashboard) to see before and after. From there you can continue or repeat.
+
+Use the language switch (Svenska / العربية) at any time.
+
+### Tests
+
+```sh
+cargo fmt --all --check
+cargo check --workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+```
+
+The tests include complete simulated student journeys through the engine and over real HTTP.
+
 ## Technology Foundation
 
-- Rust
-- Cargo Workspace
+- Rust, Cargo workspace. No external crate dependencies.
+- A small HTTP server built on the standard library, and a vanilla HTML/CSS/JavaScript interface embedded in the binary.
 
 ## Project Structure
+
+Currently present: `apps/`, `core/`, `engines/`, `docs/`. The remaining directories are planned.
 
 - `apps/` — Application entry points.
 - `core/` — Core contracts and technical coordination.
@@ -65,6 +98,28 @@ of specialized engines.
 ## Project Status
 
 Early foundation and architecture development.
+
+Working prototype with one subject and one topic.
+
+**Implemented:**
+
+- Shared engine contracts, the engine registry, and a learning session coordinator in `core/matara-core` (see [Engine Contracts](docs/architecture/engine-contracts.md)).
+- The Mathematics Engine in `engines/mathematics` (see [Mathematics Engine](docs/engines/mathematics.md)). For *equivalent fractions, grade 6* it provides:
+  - initial assessment;
+  - personalized lesson;
+  - adaptive practice with misconception diagnosis and hints;
+  - final assessment;
+  - an evidence-based mastery report.
+- A local web interface in Swedish and Arabic, served by `apps/matara-server`.
+
+**What runs locally and what does not:** all teaching and assessment logic is rule-based and runs locally. No AI model is used. The curriculum link is a reference to an Lgr22 area, not a quotation, and the content has not been validated by Skolverket.
+
+**Not yet implemented:**
+
+- Other topics and subjects.
+- Persistent storage. Sessions are kept in memory until the server stops.
+- AI-generated content.
+- Integrations.
 
 ## License
 

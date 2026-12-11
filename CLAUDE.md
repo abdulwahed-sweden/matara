@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-MÄTARA is an educational intelligence system ("Intelligent Learning and Mastery Measurement System") in the **architecture-first** phase. The Rust code is a minimal skeleton; most of the substance lives in `docs/architecture/`. The project's stated rule is that contracts and engine boundaries are specified and approved in docs *before* code is written — don't implement engines or contracts ahead of their spec.
+MÄTARA is an educational intelligence system ("Intelligent Learning and Mastery Measurement System"). It is a working vertical slice: one engine (Mathematics), one topic (equivalent fractions, grade 6), and a browser UI served by `matara-server`. Specs live in `docs/architecture/` and `docs/engines/`. Specify contracts and engine boundaries in docs before adding new engines or contracts.
 
 ## Commands
 
@@ -12,20 +12,22 @@ Rust Cargo workspace (edition 2024, resolver 3, MSRV 1.85, stable toolchain with
 
 ```sh
 cargo build                          # build all workspace members
-cargo run -p matara-server           # run the server entry point
+cargo run -p matara-server           # serve the app at http://127.0.0.1:7878 (override with MATARA_ADDR)
 cargo test                           # all tests
 cargo test -p matara-core <name>     # single test (substring filter) in one crate
-cargo clippy --all-targets           # lint (clippy::all = warn workspace-wide)
+cargo clippy --workspace --all-targets -- -D warnings   # lint
+cargo fmt --all --check
 cargo fmt                            # format
 ```
 
-Workspace lints forbid `unsafe_code`. Member crates opt in with `[lints] workspace = true` and inherit `version/edition/license/rust-version` via `.workspace = true` — new crates must do the same and be added to `members` in the root `Cargo.toml`. Release profile uses `panic = "abort"`.
+No external crate dependencies; keep it that way unless clearly justified. Workspace lints forbid `unsafe_code`. MSRV 1.85 means no let-chains (`if let … && …`). Member crates opt in with `[lints] workspace = true` and inherit `version/edition/license/rust-version` via `.workspace = true` — new crates must do the same and be added to `members` in the root `Cargo.toml`. Release profile uses `panic = "abort"`.
 
 ## Layout
 
-- `core/matara-core` — core contracts and coordination primitives (currently just `PRODUCT_NAME`).
-- `apps/matara-server` — binary entry point depending on `matara-core`.
-- README lists planned top-level dirs not yet created: `engines/`, `shared-services/`, `curriculum/`, `learning-materials/`, `student-learning/`, `integrations/`, `infrastructure/`.
+- `core/matara-core` — `contracts` (five contracts, `Engine: Send` trait, `WorkflowStage`), `registry` (`EngineRegistry`, capability-checked `route`), `value` (`Value` JSON-like tree used by `ResponseBody::Data`), `session` (`LearningCoordinator` + `protocol` capability names). Spec: `docs/architecture/engine-contracts.md`.
+- `engines/mathematics` — the Mathematics Engine. All pedagogy lives here: `topic.rs` (objectives, misconceptions, lesson, curriculum reference), `items.rs` (assessments, practice generator, answer evaluation), `fraction.rs` (misconception diagnosis), `learner.rs` (per-session state machine, adaptation, mastery report). Spec: `docs/engines/mathematics.md`.
+- `apps/matara-server` — std-only HTTP server (`http.rs`), API routes (`app.rs`), and `web/` (vanilla JS/CSS embedded via `include_str!`). The frontend only renders engine-provided screens; it must never contain answers or teaching logic.
+- Planned top-level dirs not yet created: `shared-services/`, `curriculum/`, `learning-materials/`, `student-learning/`, `integrations/`, `infrastructure/`.
 
 ## Architecture (from `docs/architecture/`)
 
@@ -41,6 +43,10 @@ Other invariants: curriculum and learning materials are external, configurable i
 
 ### Engine contracts
 
-`engine-architecture.md` lists eight contract categories. The newer draft `engine-contracts.md` deliberately simplifies this to **five**: Engine Identity, Engine Capabilities, Request and Response, Evidence and Assessment, Mastery Result. The next planned step is translating these into simple Rust structs/traits in `matara-core`, starting with minimal fields and avoiding premature abstraction — prefer the five-contract, minimal approach.
+The contract system has **five** contracts: Engine Identity, Engine Capabilities, Request and Response, Evidence and Assessment, Mastery Result. These are implemented in `core/matara-core/src/contracts.rs`. Contracts validate structure only (identifiers, non-empty text, `Mastered` requires evidence) and never encode subject logic or a specific curriculum (objective/evidence refs are opaque strings). Keep `engine-contracts.md` in sync when changing contract types; add fields only when a real engine needs them.
+
+### Request flow
+
+Browser → `app.rs` route → `LearningCoordinator` → `EngineRegistry::route` → engine `handle` → `Data(Value)` screen → JSON. The coordinator is pedagogically neutral; it only stores the engine's report when a screen has `"complete": true`. Engine tests reach internal learner state by registering a `Shared(Arc<MathematicsEngine>)` wrapper; every request still goes through the coordinator.
 
 ADRs live in `docs/architecture/decisions/` (ADR-0001: Rust + Cargo workspace).

@@ -2,7 +2,8 @@
 resolver = "3"
 members = [
     "apps/matara-server",
-    "core/matara-core"
+    "core/matara-core",
+    "engines/mathematics"
 ]
 
 [workspace.package]
