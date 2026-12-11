@@ -212,18 +212,23 @@ async function goEntry() {
   setView({ type: 'entry' });
 }
 
-async function resume() {
-  if (!state.session) return goEntry();
+async function resume(id = state.session) {
+  if (!id) return goEntry();
+  let payload;
   try {
-    return await showPayload(await api('GET', `/api/sessions/${enc(state.session)}`));
+    payload = await api('GET', `/api/sessions/${enc(id)}`);
   } catch (error) {
     if (error.status === 404) {
-      setSession(null);
+      if (id === state.session) {
+        setSession(null);
+        state.meta = null;
+      }
       toast(ui('sessionGone'));
       return goEntry();
     }
     throw error;
   }
+  return showPayload(payload);
 }
 
 async function showPayload(payload, keepScroll) {
@@ -232,13 +237,13 @@ async function showPayload(payload, keepScroll) {
     rememberStudent(payload.session.student);
     state.meta = payload.session;
   }
-  if (payload.screen.complete) return showReport(payload.session.id);
+  if (payload.screen.complete) return showReport(payload.session);
   setView({ type: 'screen', screen: payload.screen, feedback: payload.screen.feedback || null }, keepScroll);
 }
 
-async function showReport(id) {
-  const report = await api('GET', `/api/sessions/${enc(id)}/report`);
-  setView({ type: 'report', report, meta: state.meta });
+async function showReport(session) {
+  const report = await api('GET', `/api/sessions/${enc(session.id)}/report`);
+  setView({ type: 'report', report, meta: session });
 }
 
 async function showDashboard(name) {
@@ -289,11 +294,8 @@ const actions = {
     const meta = el.dataset.index != null ? state.view.data.sessions[Number(el.dataset.index)].session : state.view.meta || state.meta;
     return repeatSession(meta);
   }),
-  continue: (el) => busy(() => { setSession(el.dataset.session); return resume(); }),
-  report: (el) => busy(() => {
-    state.meta = state.view.data.sessions[Number(el.dataset.index)].session;
-    return showReport(el.dataset.session);
-  }),
+  continue: (el) => busy(() => resume(el.dataset.session)),
+  report: (el) => busy(() => showReport(state.view.data.sessions[Number(el.dataset.index)].session)),
   resume: () => busy(resume),
 };
 
